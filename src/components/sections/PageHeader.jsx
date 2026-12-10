@@ -1,49 +1,53 @@
-import AssetPlaceholder from '../ui/AssetPlaceholder.jsx';
-import AssetImage from '../ui/AssetImage.jsx';
 import Badge from '../ui/Badge.jsx';
 
 export default function PageHeader({
   eyebrow,
   title,
   description,
-  assetLabel,
-  assetIcon,
   assetSrc,
   assetAlt,
-  assetCaption,
   assetObjectPosition,
+  layout = 'split',
+  imageSide = 'right',
   children,
   visual,
 }) {
+  const photo = assetSrc ? (
+    <img
+      src={assetSrc}
+      alt={assetAlt}
+      className="absolute inset-0 h-full w-full object-cover"
+      style={{ objectPosition: assetObjectPosition }}
+      fetchPriority="high"
+    />
+  ) : null;
+
+  const heading = (
+    <div className="w-full min-w-0 max-w-xl">
+      {eyebrow ? <Badge className="eyebrow-on-dark mb-5">{eyebrow}</Badge> : null}
+      <h1 id="page-title" className="page-title font-bold text-slate-50">{title}</h1>
+      <p className="mt-6 max-w-xl text-base leading-8 text-slate-200 sm:text-lg">{description}</p>
+      {children ? <div className="mt-8">{children}</div> : null}
+    </div>
+  );
+
+  if (layout === 'cover') {
+    return (
+      <section className="relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-text" aria-labelledby="page-title">
+        {photo}
+        <div className="contact-hero-scrim absolute inset-0" aria-hidden="true" />
+        <div className="section-shell relative z-10 py-16 sm:py-20">{heading}</div>
+      </section>
+    );
+  }
+
   return (
-    <section className="section-shell page-section pt-12 md:pt-16" aria-labelledby="page-title">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
-        <div className="max-w-3xl py-6">
-          <Badge className="mb-5">{eyebrow}</Badge>
-          <h1 id="page-title" className="page-title font-bold text-text">
-            {title}
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-muted-text sm:text-lg">{description}</p>
-          {children}
-        </div>
-        {visual ? visual : (
-        <div className="glass-panel rounded-lg p-3">
-          {assetSrc ? (
-            <AssetImage
-              src={assetSrc}
-              alt={assetAlt}
-              caption={assetCaption}
-              objectPosition={assetObjectPosition}
-              size="tall"
-              loading="eager"
-              fetchPriority="high"
-            />
-          ) : (
-            <AssetPlaceholder label={assetLabel} icon={assetIcon} size="tall" />
-          )}
-        </div>
-        )}
-      </div>
+    <section
+      className={imageSide === 'left' ? 'page-hero-split page-hero-split--image-left' : 'page-hero-split'}
+      aria-labelledby="page-title"
+    >
+      <div className="page-hero-copy">{heading}</div>
+      <div className="page-hero-media">{visual ?? photo}</div>
     </section>
   );
 }

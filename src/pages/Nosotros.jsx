@@ -155,28 +155,26 @@ function InstitutionalCarousel() {
   }, [reduceMotion]);
 
   return (
-    <div className="glass-panel rounded-lg p-4">
-      <figure className="relative min-h-[22rem] overflow-hidden rounded-md sm:min-h-[30rem]">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.img
-            key={current.src}
-            src={current.src}
-            alt={current.alt}
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: current.objectPosition ?? 'center' }}
-            loading={active === 0 ? 'eager' : 'lazy'}
-            fetchPriority={active === 0 ? 'high' : undefined}
-            initial={reduceMotion ? false : { opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-          />
-        </AnimatePresence>
-        <figcaption className="absolute inset-x-0 bottom-0 bg-text/95 p-4 text-xs font-semibold text-white">
-          {current.caption}
-        </figcaption>
-      </figure>
-    </div>
+    <figure className="absolute inset-0 overflow-hidden">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.img
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: current.objectPosition ?? 'center' }}
+          loading={active === 0 ? 'eager' : 'lazy'}
+          fetchPriority={active === 0 ? 'high' : undefined}
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+        />
+      </AnimatePresence>
+      <figcaption className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] rounded-sm bg-text/95 px-3 py-2 text-xs font-semibold text-white sm:bottom-6 sm:left-6 sm:max-w-[calc(100%-3rem)]">
+        {current.caption}
+      </figcaption>
+    </figure>
   );
 }
 

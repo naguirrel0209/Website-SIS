@@ -192,7 +192,7 @@ export default function Contact() {
         assetSrc={institutionalImages.fachada.src}
         assetAlt={institutionalImages.fachada.alt}
         assetObjectPosition={institutionalImages.fachada.objectPosition}
-        assetCaption="Oficinas centrales Corporación SIS"
+        layout="cover"
       />
 
       <section className="section-shell py-14">

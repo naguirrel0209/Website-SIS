@@ -15,7 +15,8 @@ export default function MedioDetalle() {
     return <Navigate to="/servicios" replace />;
   }
 
-  const { title, description, image, highlights, sections, icon: Icon } = mean;
+  const { code, title, description, image, highlights, sections, icon: Icon } = mean;
+  const imageSide = Number(code) % 2 === 1 ? 'left' : 'right';
 
   return (
     <div className="w-full">
@@ -30,15 +31,13 @@ export default function MedioDetalle() {
         assetSrc={image.src}
         assetAlt={image.alt}
         assetObjectPosition={image.objectPosition}
-        assetCaption={title}
-      />
-
-      <section className="section-shell py-8">
-        <ButtonLink to="/servicios" variant="secondary">
+        imageSide={imageSide}
+      >
+        <ButtonLink to="/servicios" variant="secondary" className="btn-on-photo">
           <ArrowLeft size={16} aria-hidden="true" />
           Volver a Servicios
         </ButtonLink>
-      </section>
+      </PageHeader>
 
       <section className="section-shell py-10" aria-labelledby="highlights-title">
         <div className="grid gap-8 border-y border-border-cyber/55 py-10 lg:grid-cols-[0.62fr_1fr] lg:items-start">
