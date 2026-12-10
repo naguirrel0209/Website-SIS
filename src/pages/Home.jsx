@@ -74,14 +74,14 @@ function HeroBanner() {
             id="home-title"
             className="page-title font-bold text-slate-50"
           >
-            Seguridad integral para proteger lo que más importa.
+            Seguridad para empresas e instituciones en Guatemala
           </h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-slate-300">
-            Corporación SIS combina presencia operativa, logística segura y respuesta profesional.
+            Corporación SIS ofrece vigilancia, monitoreo y custodia de rutas para proteger sus instalaciones y operaciones.
           </p>
           <div className="mt-8">
             <ButtonLink to="/contacto">
-              Contáctanos <ArrowRight size={17} aria-hidden="true" />
+              Solicitar una evaluación <ArrowRight size={17} aria-hidden="true" />
             </ButtonLink>
           </div>
         </motion.div>

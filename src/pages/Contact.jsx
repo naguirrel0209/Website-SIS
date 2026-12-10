@@ -64,6 +64,7 @@ const serviceOptions = [
   'Logística Segura',
   'Capacitación',
   'Oportunidades laborales',
+  'Necesito orientación para elegir',
   'Otro requerimiento',
 ];
 
@@ -187,7 +188,7 @@ export default function Contact() {
       <PageHeader
         eyebrow="Canal institucional · Corporación SIS"
         title="Centro de Mando y Contacto"
-        description="Nuestro equipo está preparado para atender requerimientos de seguridad, logística, monitoreo y protección especializada con criterio técnico, confidencialidad y respuesta profesional."
+        description="Solicite una evaluación de seguridad para su empresa, instalación o ruta. Cuéntenos qué necesita proteger y cómo podemos contactarle."
         assetSrc={institutionalImages.fachada.src}
         assetAlt={institutionalImages.fachada.alt}
         assetObjectPosition={institutionalImages.fachada.objectPosition}
@@ -210,22 +211,38 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="border-y border-border-cyber/45 bg-surface/25 py-14">
+      <section className="border-y border-border-cyber/45 bg-surface/25 py-14" aria-labelledby="evaluation-request-title">
         <div className="section-shell grid gap-8 lg:grid-cols-[0.68fr_1.32fr]">
           <div>
-            <h2 className="mt-3 text-3xl font-bold text-text">Enviar requerimiento</h2>
-            <p className="mt-5 text-sm leading-7 text-muted-text">
-              Comparta la información esencial para que el equipo pueda identificar el tipo de
-              atención requerida y preparar el seguimiento correspondiente.
-            </p>
-            <div className="mt-7 flex items-start gap-3 border-l border-primary-cyan/45 pl-4">
-              <ShieldCheck className="mt-0.5 shrink-0 text-accent-ink" size={19} />
-              <p className="text-xs leading-6 text-muted-text">
-                {configured
-                  ? 'Su requerimiento será enviado directamente al equipo de Corporación SIS mediante un canal institucional validado.'
-                  : 'El envío de formulario está pendiente de configuración. Contacte por los canales disponibles.'}
+            <h2 id="evaluation-request-title" className="text-3xl font-bold text-text">Solicitar una evaluación</h2>
+            <div className="mt-5">
+              <h3 className="text-base font-bold text-text">Qué información enviar</h3>
+              <p className="mt-2 text-sm leading-7 text-muted-text">
+                Indique su nombre, correo y teléfono. Agregue el nombre de la empresa o institución si corresponde.
+                Si tiene dudas sobre el servicio, seleccione «Necesito orientación para elegir».
+              </p>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-text">
+                <li>Qué necesita proteger y qué tipo de apoyo busca.</li>
+                <li>Municipio o zona y tipo de instalación. Para una ruta, indique el origen y el destino generales.</li>
+                <li>Horario o fecha estimada de inicio, si ya los conoce.</li>
+              </ul>
+            </div>
+            <div className="mt-6">
+              <h3 className="text-base font-bold text-text">Qué pasa después</h3>
+              <p className="mt-2 text-sm leading-7 text-muted-text">
+                El equipo de Corporación SIS revisará su solicitud y le contactará por correo o teléfono
+                para aclarar los detalles y acordar el siguiente paso de la evaluación.
               </p>
             </div>
+            {!configured ? (
+              <div className="mt-6 flex items-start gap-3 border-l border-primary-cyan/45 pl-4">
+                <ShieldCheck className="mt-0.5 shrink-0 text-accent-ink" size={19} aria-hidden="true" />
+                <p className="text-xs leading-6 text-muted-text">
+                  El envío por formulario está pendiente de configuración. Puede solicitar la evaluación
+                  por teléfono o correo usando los enlaces de arriba.
+                </p>
+              </div>
+            ) : null}
           </div>
 
           <form
@@ -263,7 +280,7 @@ export default function Contact() {
                 ) : null}
               </label>
               <label className="text-xs font-bold text-muted-text">
-                Empresa
+                Empresa o institución (opcional)
                 <input
                   name="empresa"
                   type="text"
@@ -320,7 +337,7 @@ export default function Contact() {
                   aria-invalid={errors.servicio ? 'true' : 'false'}
                 >
                   <option value="" disabled>
-                    Seleccione una unidad de servicio
+                    Seleccione el servicio o pida orientación
                   </option>
                   {serviceOptions.map((option) => (
                     <option key={option} value={option}>
@@ -334,23 +351,29 @@ export default function Contact() {
                   </span>
                 ) : null}
               </label>
-              <label className="text-xs font-bold text-muted-text sm:col-span-2">
-                Mensaje o requerimiento
+              <div className="sm:col-span-2">
+                <label htmlFor="evaluation-message" className="text-xs font-bold text-muted-text">
+                  Detalles de la evaluación
+                </label>
+                <p id="evaluation-message-help" className="mt-1 text-xs leading-5 text-muted-text">
+                  Por ejemplo, «Necesitamos vigilancia para una bodega en Mixco, de lunes a viernes».
+                </p>
                 <textarea
+                  id="evaluation-message"
                   required
                   name="mensaje"
                   rows="5"
-                  placeholder="Describa brevemente la necesidad, ubicación o tipo de operación."
                   className={`${fieldClass} resize-y py-3`}
                   onChange={handleChange}
                   aria-invalid={errors.mensaje ? 'true' : 'false'}
+                  aria-describedby={errors.mensaje ? 'evaluation-message-help evaluation-message-error' : 'evaluation-message-help'}
                 />
                 {errors.mensaje ? (
-                  <span className="mt-1 block text-xs font-semibold text-error-ink" role="alert">
+                  <span id="evaluation-message-error" className="mt-1 block text-xs font-semibold text-error-ink" role="alert">
                     {errors.mensaje}
                   </span>
                 ) : null}
-              </label>
+              </div>
             </div>
 
             <div className="form-actions mt-6">
@@ -362,12 +385,12 @@ export default function Contact() {
               >
                 {status === 'sending' ? (
                   <>
-                    Enviando protocolo
+                    Enviando solicitud…
                     <Loader2 size={16} className="submit-spinner" aria-hidden="true" />
                   </>
                 ) : (
                   <>
-                    Enviar protocolo
+                    Enviar solicitud
                     <Send size={16} aria-hidden="true" />
                   </>
                 )}
@@ -385,8 +408,8 @@ export default function Contact() {
                 aria-live="polite"
               >
                 <CheckCircle2 className="mt-0.5 shrink-0 text-success" size={18} />
-                Su requerimiento fue enviado al equipo de Corporación SIS Recibirá seguimiento por
-                correo electrónico en breve.
+                Su solicitud fue enviada a Corporación SIS. El equipo la revisará y le contactará por
+                correo o teléfono para acordar el siguiente paso.
               </div>
             ) : null}
 

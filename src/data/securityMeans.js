@@ -8,6 +8,8 @@ export const securityMeans = [
     code: '01',
     title: 'Medios humanos',
     shortTitle: 'Humanos',
+    whenToUse: 'Necesita personal en el lugar para controlar accesos o atender incidentes.',
+    example: 'Un guardia registra a los visitantes de un edificio de oficinas.',
     summary:
       'Guardias, vigilantes, custodios, patrullas y supervisores preparados para prevenir, disuadir y responder.',
     description:
@@ -68,6 +70,8 @@ export const securityMeans = [
     code: '02',
     title: 'Medios técnicos activos',
     shortTitle: 'Técnicos activos',
+    whenToUse: 'Necesita vigilar a distancia o recibir alertas cuando ocurre algo fuera de lo normal.',
+    example: 'Una alarma avisa si se abre la puerta de un comercio fuera de horario.',
     summary:
       'Tecnología que detecta, monitorea, analiza y alerta ante eventos o amenazas en tiempo real.',
     description:
@@ -118,6 +122,8 @@ export const securityMeans = [
     code: '03',
     title: 'Medios técnicos pasivos',
     shortTitle: 'Técnicos pasivos',
+    whenToUse: 'Necesita reforzar un límite o controlar por dónde se puede entrar.',
+    example: 'Una cerca y un portón delimitan el patio de una bodega.',
     summary:
       'Elementos físicos que disuaden, retrasan, canalizan o bloquean el avance de una amenaza.',
     description:
@@ -158,6 +164,8 @@ export const securityMeans = [
     code: '04',
     title: 'Medios organizativos',
     shortTitle: 'Organizativos',
+    whenToUse: 'Necesita definir responsabilidades y pasos que todo el equipo pueda seguir.',
+    example: 'Una lista indica qué revisar y a quién avisar al cerrar una oficina.',
     summary:
       'Planes, procedimientos y controles que convierten recursos humanos y técnicos en una operación coordinada.',
     description:

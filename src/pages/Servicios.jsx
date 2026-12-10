@@ -86,18 +86,18 @@ function MeansIndex() {
           Cuatro medios, una sola estrategia
         </h2>
         <p className="mt-4 text-sm leading-7 text-muted-text">
-          Cada medio puede consultarse por separado para ver su alcance, recursos y función dentro
-          del Sistema Integral de Seguridad.
+          Cada medio resuelve una necesidad distinta. Estos ejemplos le ayudan a identificar cuál conviene para su operación.
         </p>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {securityMeans.map(({ id, path, code, title, shortTitle, summary, image }) => (
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {securityMeans.map(({ id, path, code, title, shortTitle, whenToUse, example, image }) => (
           <Link
             key={id}
             to={path}
             className="group relative min-h-[22rem] overflow-hidden rounded-lg border border-border-cyber/65 bg-surface shadow-soft transition duration-300 hover:-translate-y-1 hover:border-primary-cyan/45 hover:shadow-command focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-cyan-bright"
             aria-label={`Ver ${title}`}
+            aria-describedby={`${id}-uso`}
           >
             <img
               src={image.src}
@@ -109,18 +109,21 @@ function MeansIndex() {
             />
             <span className="absolute inset-0 service-card-scrim" />
             <span className="absolute inset-0 ink-grid opacity-20 transition-opacity duration-300 group-hover:opacity-30" />
-            <article className="relative flex h-full min-h-[22rem] flex-col justify-end p-5">
-              <div className="mb-auto flex items-start justify-between gap-4">
-                <span className="rounded-full border border-white/30 bg-text/90 px-3 py-1 text-xs font-semibold text-white">
-                  Medio {code}
+            <article className="relative flex h-full min-h-[22rem] flex-col items-start gap-6 p-4">
+              <span className="rounded-full border border-white/30 bg-text/90 px-3 py-1 text-xs font-semibold text-white">
+                Medio {code}
+              </span>
+              <div className="mt-auto w-full rounded-md bg-text/90 p-4">
+                <h3 className="text-xl font-bold leading-tight text-white">{shortTitle}</h3>
+                <div id={`${id}-uso`} className="mt-3 space-y-3 text-sm leading-6 text-slate-100">
+                  <p><strong className="text-white">Cuándo conviene.</strong> {whenToUse}</p>
+                  <p><strong className="text-white">Ejemplo.</strong> {example}</p>
+                </div>
+                <span className="mt-4 flex items-center gap-2 text-xs font-bold text-accent-on-dark">
+                  Abrir detalle
+                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </div>
-              <h3 className="text-xl font-bold leading-tight text-white photo-text">{shortTitle}</h3>
-              <p className="mt-3 text-sm font-medium leading-6 text-slate-100">{summary}</p>
-              <span className="mt-5 flex items-center gap-2 text-xs font-bold text-accent-on-dark">
-                Abrir detalle
-                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-              </span>
             </article>
           </Link>
         ))}
