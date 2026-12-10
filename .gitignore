@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+
+# Carpetas temporales del proyecto
+outputs/
+work/
+Recursos/templates/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Herramientas y capturas locales
+/.agents/
+/.unpromptedrc.json
+/evidence/

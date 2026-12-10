@@ -1,0 +1,19 @@
+{
+  "name": "Corporacion SIS",
+  "short_name": "Corporacion SIS",
+  "description": "Sitio institucional de Corporacion SIS",
+  "id": "/SISSAWebSite/",
+  "start_url": "/SISSAWebSite/",
+  "scope": "/SISSAWebSite/",
+  "display": "standalone",
+  "background_color": "#f4f3ee",
+  "theme_color": "#0d2338",
+  "icons": [
+    {
+      "src": "/SISSAWebSite/images/brand/logo-sis.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
